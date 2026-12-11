@@ -8,7 +8,11 @@ ROOT = Path(__file__).resolve().parent
 EXAMPLES = ROOT / 'examples'
 OUTPUT = ROOT / 'output'
 
-SCENARIOS = (('shift', '200:200', 'Арифметический сдвиг −17 >> 2'),)
+SCENARIOS = (
+    ('vector-positive', '200:206', 'Положительные числа'),
+    ('vector-signed', '200:206', 'Отрицательные числа'),
+    ('vector-boundary', '200:206', 'Нулевой и большой сдвиг'),
+)
 
 
 def assemble(name, *options):
