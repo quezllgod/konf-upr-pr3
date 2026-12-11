@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent
 EXAMPLES = ROOT / 'examples'
 OUTPUT = ROOT / 'output'
 
-SCENARIOS = (('copy', '200:202', 'Копирование массива'),)
+SCENARIOS = (('shift', '200:200', 'Арифметический сдвиг −17 >> 2'),)
 
 
 def assemble(name, *options):

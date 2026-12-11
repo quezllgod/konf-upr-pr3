@@ -49,10 +49,9 @@ class Machine:
             OpCode.CONSTANT: self.load_constant,
             OpCode.READ: self.read_indirect,
             OpCode.WRITE: self.write_indirect,
+            OpCode.SHIFT: self.shift_right,
         }
-        handler = handlers.get(instruction.opcode)
-        if handler is None:
-            raise ValueError('сдвиг доступен с этапа 4')
+        handler = handlers[instruction.opcode]
         handler(*instruction.operands)
 
     def load_constant(self, address, encoded):
@@ -67,6 +66,13 @@ class Machine:
     def write_indirect(self, source, pointer, offset):
         """Записать значение по косвенному адресу со смещением."""
         self.write(self.read(pointer) + offset, self.read(source))
+
+    def shift_right(self, count_address, pointer, value_address):
+        """Выполнить арифметический сдвиг с сохранением знака."""
+        count = self.read(count_address)
+        if count < INITIAL_VALUE:
+            raise ValueError(f'отрицательное количество бит сдвига: {count}')
+        self.write(self.read(pointer), self.read(value_address) >> count)
 
     def dump(self, path, start, end):
         """Сохранить включительный диапазон ячеек в XML."""
