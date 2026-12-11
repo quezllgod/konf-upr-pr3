@@ -18,7 +18,7 @@ def assemble(name, *options):
 def demo():
     """Вывести поля или байты эталонной программы."""
     OUTPUT.mkdir(exist_ok=True)
-    return assemble('spec', '--stage', '1', '--test')
+    return assemble('spec', '--stage', '2', '--test')
 
 
 if __name__ == '__main__':

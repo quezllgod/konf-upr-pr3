@@ -5,8 +5,9 @@ import sys
 from pathlib import Path
 
 from .assembler import parse_source
+from .binary import encode, hex_bytes
 
-FIELDS_STAGE = 1
+FIELDS_STAGE, BINARY_STAGE = 1, 2
 SUCCESS, ERROR_STATUS = 0, 2
 
 
@@ -19,8 +20,8 @@ def build_parser():
     assembler.add_argument('output', type=Path, help='выходное машинное слово')
     assembler.add_argument('--test', action='store_true', help='тестовый вывод')
     assembler.add_argument('--stage', type=int,
-                           choices=(FIELDS_STAGE,),
-                           default=FIELDS_STAGE)
+                           choices=(FIELDS_STAGE, BINARY_STAGE),
+                           default=BINARY_STAGE)
     return parser
 
 
@@ -28,8 +29,16 @@ def assemble(args):
     """Перевести исходник в поля или записать машинный код."""
     instructions = parse_source(args.source)
     print(f'Команд: {len(instructions)}')
+    if args.stage == FIELDS_STAGE:
+        if args.test:
+            print('\n'.join(item.fields() for item in instructions))
+        return
+    commands = [encode(item) for item in instructions]
+    data = b''.join(commands)
+    args.output.write_bytes(data)
+    print(f'Размер двоичного файла: {len(data)} байт')
     if args.test:
-        print('\n'.join(item.fields() for item in instructions))
+        print('\n'.join(map(hex_bytes, commands)))
 
 
 def main(arguments=None):
